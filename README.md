@@ -29,7 +29,8 @@ flowchart TD
     Clear -- No --> Clarify[Pause: interrupt 1-3 Qs]
     Clarify -->|Command resume| Plan[Plan Search]
     Clear -- Yes --> Plan
-    Plan --> Fetch[Fetch Jobs via @tool + Normalize + Dedupe]
+    Plan --> Approve[Pause #2: Approve or Edit Search Plan]
+    Approve -->|Command resume| Fetch[Fetch Jobs via @tool + Normalize + Dedupe]
     Fetch --> Enough{Postings >= 5 or Retries >= 2?}
     Enough -- No --> Broaden[Broaden Search max 2 retries]
     Broaden --> Fetch
