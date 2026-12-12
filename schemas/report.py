@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -62,7 +62,7 @@ class RunNotes(BaseModel):
     search_retries: int = 0
     assumptions: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
-    og_context_stats: dict[str, int] = Field(default_factory=dict)
+    og_context_stats: dict[str, Any] = Field(default_factory=dict)
 
 
 class MarketBrief(BaseModel):
@@ -86,8 +86,8 @@ class MarketBrief(BaseModel):
         )
         og = self.run_notes.og_context_stats
         og_summary = (
-            f"{og.get('tokens_delivered', 0):,} tokens delivered "
-            f"({og.get('tokens_saved_vs_full_load', 0):,} saved vs full load)"
+            f"{og.get('tokens_delivered', 0):,} tokens delivered vs {og.get('baseline_tokens', 0):,} baseline "
+            f"({og.get('tokens_saved_vs_full_load', 0):,} saved · {og.get('reduction_pct', 0):.1f}% reduction)"
             if og
             else "N/A"
         )
@@ -186,11 +186,14 @@ class MarketBrief(BaseModel):
             ]
         )
         if og:
+            node_list = ", ".join(f"`{nid}`" for nid in og.get("delivered_node_ids", [])) or f"{og.get('nodes_delivered', 0)} nodes"
             lines.append(
-                f"- **.OG Context Engine:** {og.get('nodes_delivered', 0)} nodes delivered "
-                f"({og.get('tokens_delivered', 0):,} tokens vs {og.get('tokens_delivered', 0) + og.get('tokens_saved_vs_full_load', 0):,} full-corpus tokens; "
-                f"**{og.get('tokens_saved_vs_full_load', 0):,} tokens saved**)"
+                f"- **.OG Context Engine:** {og.get('nodes_delivered', 0)} nodes delivered across "
+                f"{og.get('stage_calls', 3)} stage calls ({og.get('tokens_delivered', 0):,} tokens vs "
+                f"{og.get('baseline_tokens', 0):,} full-corpus baseline; **{og.get('tokens_saved_vs_full_load', 0):,} tokens saved / "
+                f"{og.get('reduction_pct', 0):.1f}% reduction**)"
             )
+            lines.append(f"  - **Resolved .OG Nodes:** {node_list}")
         if self.run_notes.questions_asked:
             lines.extend(
                 [

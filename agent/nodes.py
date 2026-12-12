@@ -65,7 +65,13 @@ def _get_llm(temperature: float = 0.0) -> ChatGoogleGenerativeAI | None:
     if not api_key:
         return None
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    return ChatGoogleGenerativeAI(model=model, google_api_key=api_key, temperature=temperature)
+    return ChatGoogleGenerativeAI(
+        model=model,
+        google_api_key=api_key,
+        temperature=temperature,
+        max_retries=1,
+        timeout=20,
+    )
 
 
 def _guess_country_from_location(location: str) -> str:
@@ -516,6 +522,10 @@ def synthesize_brief_node(state: ScoutState, store: BaseStore | None = None) -> 
 
     total_og_delivered = state.get("og_tokens_delivered", 0) + resolved.delivered_tokens
     total_og_saved = state.get("og_tokens_saved", 0) + resolved.tokens_saved
+    all_og_nodes = (state.get("og_nodes_delivered") or []) + resolved.delivered_ids
+    stage_calls = 3  # intake + plan_search + synthesize_brief
+    baseline_tokens = _OG_ENGINE.full_tokens * stage_calls
+    reduction_pct = round((total_og_saved / baseline_tokens) * 100.0, 1) if baseline_tokens else 0.0
 
     run_notes = RunNotes(
         questions_asked=state.get("clarifying_questions") or [],
@@ -526,9 +536,14 @@ def synthesize_brief_node(state: ScoutState, store: BaseStore | None = None) -> 
         assumptions=list(state.get("assumptions") or []),
         warnings=list(state.get("warnings") or []),
         og_context_stats={
+            "stage_calls": stage_calls,
+            "full_corpus_tokens": _OG_ENGINE.full_tokens,
+            "baseline_tokens": baseline_tokens,
             "tokens_delivered": total_og_delivered,
             "tokens_saved_vs_full_load": total_og_saved,
-            "nodes_delivered": len((state.get("og_nodes_delivered") or []) + resolved.delivered_ids),
+            "reduction_pct": reduction_pct,
+            "nodes_delivered": len(all_og_nodes),
+            "delivered_node_ids": all_og_nodes,
         },
     )
 

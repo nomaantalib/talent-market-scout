@@ -9,10 +9,10 @@
 | **Hiring Outlook** | **Competitive** |
 | **Median Annual Pay** | 148,850 USD/yr |
 | **Salary Disclosure** | 50/50 (100.0%) |
-| **.OG Context Efficiency** | 864 tokens delivered (4,536 saved vs full load) |
+| **.OG Context Efficiency** | 864 tokens delivered vs 5,400 baseline (4,536 saved · 84.0% reduction) |
 
 ## Executive Summary
-The talent market for Software Engineers in Austin, TX is highly active with 50 relevant postings across 26 distinct employers, led by Elastic and Oracle Corporation. Compensation is highly transparent with 100% salary disclosure and a median annual salary of $148,850.31, reflecting a competitive hiring landscape. High confidence is supported by robust data completeness and consistent employer demand.
+The talent market for Software Engineers in Austin, TX is highly competitive, driven by 50 active postings from 26 distinct employers led by Elastic and Oracle. Compensation is fully transparent with a median annual salary of $148,850.31, supported by robust demand for core backend and full-stack capabilities.
 
 ## Hiring Outlook: **Competitive**
 > 50 active postings across 26 distinct employers indicate strong competition for talent.
@@ -20,9 +20,9 @@ The talent market for Software Engineers in Austin, TX is highly active with 50 
 ## Key Insights & Evidence
 | Dimension | Confidence | Sample | Finding | Evidence IDs |
 | :--- | :---: | :---: | :--- | :--- |
-| **Demand** | `High` | 50 | Demand is robust with 50 postings from 26 unique employers, led by Elastic (12) and Oracle Corporation (4), indicating strong market competition (Confidence: High; Postings: 50; Evidence IDs: 5996272974, 5996272946). | `5996272974`, `5996272946`, `5975947797` |
-| **Compensation** | `High` | 50 | Compensation data is fully disclosed across all analyzed postings, with a median annual salary of $148,850.31 and a Q1-Q3 range of $121,903.30 to $185,718.75 (Confidence: High; Postings: 50; Evidence IDs: 5975947797, 5994772344). | `5996272974`, `5996272946`, `5975947797` |
-| **Skills** | `High` | 50 | Core technical requirements are centered around backend and full-stack development, with Java and Python leading the top skills demand followed by TypeScript, dbt, and GCP (Confidence: High; Postings: 50; Evidence IDs: 5996233668). | `5996272974`, `5996272946`, `5975947797` |
+| **Demand** | `High` | 50 | High demand observed with 50 relevant postings across 26 unique employers, led by Elastic (12) and Oracle Corporation (4) (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946', '5975947797']). | `5996272974`, `5996272946`, `5975947797` |
+| **Compensation** | `High` | 50 | Salaries are fully disclosed across all analyzed postings with a median annual base of $148,850.31 and a Q1-Q3 spread of $121,903.30 to $185,718.75 (Confidence: High; Postings: 50; Evidence IDs: ['5994772344', '5996233668']). | `5996272974`, `5996272946`, `5975947797` |
+| **Skills** | `High` | 50 | Top requested technical skills include Java and Python (5 mentions each), followed by TypeScript, dbt, GCP, and React (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946']). | `5996272974`, `5996272946`, `5975947797` |
 
 ## Compensation Benchmark
 | Statistic | Amount |
@@ -65,10 +65,11 @@ The talent market for Software Engineers in Austin, TX is highly active with 50 
 ## Run Notes & Audit Trail
 - **Postings Fetched / Analysed:** 50 fetched → 50 unique analysed
 - **Search Broadening Retries:** 0 (max 2)
-- **.OG Context Engine:** 8 nodes delivered (864 tokens vs 5,400 full-corpus tokens; **4,536 tokens saved**)
+- **.OG Context Engine:** 8 nodes delivered across 3 stage calls (864 tokens vs 5,400 full-corpus baseline; **4,536 tokens saved / 84.0% reduction**)
+  - **Resolved .OG Nodes:** `request-schema`, `clarification-policy`, `intake`, `search-broadening`, `job-search`, `confidence-thresholds`, `provenance-rules`, `report-schema`
 
 ### Clarifying Questions & User Answers (HITL)
 | # | Question Asked | User Answer |
 | :---: | :--- | :--- |
-| 1 | What specific type of engineering role are you hiring for (e.g., Software, Mechanical, Civil)? | Software Engineer |
-| 2 | Which specific city or metro area in Texas are you targeting for this role? | Austin, TX |
+| 1 | What specific engineering discipline are you looking for (e.g., Software, Mechanical, Civil)? | Software Engineer |
+| 2 | Which city or metro area in Texas would you like to target? | Austin, TX |

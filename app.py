@@ -1,10 +1,12 @@
-"""Streamlit UI for Joveo Talent Market Scout (supports HITL interrupt/resume)."""
+"""Streamlit UI for Joveo Talent Market Scout (supports HITL interrupt/resume & visual analytics)."""
 
 from __future__ import annotations
 
 import json
 import uuid
 
+import altair as alt
+import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 from langgraph.types import Command
@@ -28,6 +30,22 @@ def _init_session() -> None:
         st.session_state.graph_result = None
     if "interrupt_payload" not in st.session_state:
         st.session_state.interrupt_payload = None
+
+
+def _donut_chart(df: pd.DataFrame, category_col: str, value_col: str, title: str) -> alt.Chart:
+    return (
+        alt.Chart(df)
+        .mark_arc(innerRadius=48, outerRadius=95)
+        .encode(
+            theta=alt.Theta(field=value_col, type="quantitative"),
+            color=alt.Color(field=category_col, type="nominal", legend=alt.Legend(orient="bottom")),
+            tooltip=[
+                alt.Tooltip(category_col, title="Category"),
+                alt.Tooltip(value_col, title="Postings"),
+            ],
+        )
+        .properties(title=title, height=280)
+    )
 
 
 _init_session()
@@ -92,10 +110,11 @@ if st.session_state.interrupt_payload:
                 st.session_state.graph_result = resumed
             st.rerun()
 
-# Render Final Structured Market Brief
+# Render Final Structured Market Brief + Visual Analytics
 if st.session_state.graph_result and st.session_state.graph_result.get("brief"):
     brief = st.session_state.graph_result["brief"]
     md_text = st.session_state.graph_result.get("brief_markdown") or brief.to_markdown()
+    og = brief.run_notes.og_context_stats or {}
 
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Postings Analysed", brief.run_notes.postings_analysed)
@@ -108,8 +127,68 @@ if st.session_state.graph_result and st.session_state.graph_result.get("brief"):
     )
     col4.metric(
         ".OG Tokens Saved",
-        brief.run_notes.og_context_stats.get("tokens_saved_vs_full_load", 0),
+        f"{og.get('tokens_saved_vs_full_load', 0):,}",
+        delta=f"{og.get('reduction_pct', 0):.1f}% reduction" if og else None,
     )
+
+    with st.expander("🔍 .OG Context Engine Telemetry (Why & How Tokens Were Saved)", expanded=False):
+        st.write(
+            f"Instead of sending the full `.og` knowledge base (~**{og.get('full_corpus_tokens', 0):,} tokens**) "
+            f"on every LLM stage call ({og.get('stage_calls', 3)} calls = **{og.get('baseline_tokens', 0):,} baseline tokens**), "
+            f"the Hybrid `.og` Engine used BM25 index search + `->[:requires]` dependency closure + session deduplication "
+            f"to deliver only **{og.get('tokens_delivered', 0):,} tokens** across **{og.get('nodes_delivered', 0)} nodes**."
+        )
+        if og.get("delivered_node_ids"):
+            st.code(", ".join(og["delivered_node_ids"]), language="text")
+
+    # Accurate Pie / Donut Charts from verified MarketBrief data
+    st.subheader("📊 Visual Market Breakdown (Verified Data)")
+    chart_col1, chart_col2, chart_col3 = st.columns(3)
+
+    with chart_col1:
+        disclosed = brief.compensation.disclosed_count
+        undisclosed = max(0, brief.compensation.total_count - disclosed)
+        if brief.compensation.total_count > 0:
+            sal_df = pd.DataFrame(
+                [
+                    {"Status": f"Disclosed ({disclosed})", "Count": disclosed},
+                    {"Status": f"Undisclosed ({undisclosed})", "Count": undisclosed},
+                ]
+            )
+            st.altair_chart(
+                _donut_chart(sal_df, "Status", "Count", "Salary Disclosure Rate"),
+                use_container_width=True,
+            )
+        else:
+            st.info("No postings available for salary disclosure chart.")
+
+    with chart_col2:
+        if brief.top_employers:
+            top_emp = brief.top_employers[:5]
+            top_sum = sum(e.postings_count for e in top_emp)
+            other_cnt = max(0, brief.run_notes.postings_analysed - top_sum)
+            emp_rows = [{"Employer": e.employer, "Postings": e.postings_count} for e in top_emp]
+            if other_cnt > 0:
+                emp_rows.append({"Employer": "Other Employers", "Postings": other_cnt})
+            emp_df = pd.DataFrame(emp_rows)
+            st.altair_chart(
+                _donut_chart(emp_df, "Employer", "Postings", "Hiring Employer Share"),
+                use_container_width=True,
+            )
+        else:
+            st.info("No employer breakdown available.")
+
+    with chart_col3:
+        if brief.top_skills:
+            sk_df = pd.DataFrame(
+                [{"Skill": s.skill, "Postings": s.postings_count} for s in brief.top_skills[:6]]
+            )
+            st.altair_chart(
+                _donut_chart(sk_df, "Skill", "Postings", "Top 6 Skills (Posting Mentions)"),
+                use_container_width=True,
+            )
+        else:
+            st.info("No skill signals extracted.")
 
     st.markdown("---")
     st.markdown(md_text)
