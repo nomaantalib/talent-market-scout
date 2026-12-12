@@ -42,11 +42,19 @@ def test_ambiguous_request_pauses_and_resumes(monkeypatch):
 
     paused = graph.invoke({"raw_query": "Engineer, Texas", "thread_id": "hitl-test-1"}, config=config)
     assert "__interrupt__" in paused
+    assert paused["__interrupt__"][0].value["type"] == "clarification"
     questions = paused["__interrupt__"][0].value["questions"]
     assert 1 <= len(questions) <= 3
 
-    resumed = graph.invoke(
+    paused_plan = graph.invoke(
         Command(resume={"answers": ["Software Engineer", "Austin, TX"]}),
+        config=config,
+    )
+    assert "__interrupt__" in paused_plan
+    assert paused_plan["__interrupt__"][0].value["type"] == "search_plan_approval"
+
+    resumed = graph.invoke(
+        Command(resume={"location": "Austin, TX", "target_count": 50}),
         config=config,
     )
     assert "__interrupt__" not in resumed

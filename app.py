@@ -88,27 +88,71 @@ if st.button("Run Market Scout", type="primary", disabled=not query.strip()):
         st.session_state.graph_result = result
         st.session_state.interrupt_payload = None
 
-# Handle HITL Interrupt Pause
+# Handle HITL Interrupt Pauses (1: Clarification, 2: Search Plan Approval)
 if st.session_state.interrupt_payload:
     payload = st.session_state.interrupt_payload
-    st.warning("⏸️ Clarification needed before searching the job market:")
-    questions = payload.get("questions", [])
-    with st.form("clarify_form"):
-        answers: list[str] = []
-        for idx, q in enumerate(questions):
-            ans = st.text_input(f"Q{idx + 1}: {q}", key=f"clarify_q_{idx}")
-            answers.append(ans)
-        submitted = st.form_submit_button("Resume Agent")
-        if submitted:
-            config = {"configurable": {"thread_id": st.session_state.thread_id}}
-            with st.spinner("Resuming workflow and analysing market..."):
-                resumed = graph.invoke(Command(resume={"answers": answers}), config=config)
-            if "__interrupt__" in resumed and resumed["__interrupt__"]:
-                st.session_state.interrupt_payload = resumed["__interrupt__"][0].value
-            else:
-                st.session_state.interrupt_payload = None
-                st.session_state.graph_result = resumed
-            st.rerun()
+    if payload.get("type") == "search_plan_approval":
+        plan = payload.get("search_plan", {})
+        st.info("⏸️ Review & approve (or edit) the Search Plan before fetching Adzuna postings:")
+        with st.form("approve_plan_form"):
+            variants_str = st.text_input(
+                "Title Variants (comma-separated)",
+                value=", ".join(plan.get("title_variants", [])),
+            )
+            loc_str = st.text_input("Target Location", value=plan.get("location", ""))
+            col_a, col_b = st.columns(2)
+            max_days = col_a.number_input(
+                "Max Posting Age (days)",
+                min_value=1,
+                max_value=90,
+                value=int(plan.get("max_days_old", 30)),
+            )
+            target_cnt = col_b.number_input(
+                "Target Postings Count",
+                min_value=10,
+                max_value=250,
+                value=int(plan.get("target_count", 50)),
+            )
+            approved = st.form_submit_button("Approve & Fetch Jobs")
+            if approved:
+                config = {"configurable": {"thread_id": st.session_state.thread_id}}
+                with st.spinner("Fetching postings & analysing market..."):
+                    resumed = graph.invoke(
+                        Command(
+                            resume={
+                                "title_variants": variants_str,
+                                "location": loc_str,
+                                "max_days_old": int(max_days),
+                                "target_count": int(target_cnt),
+                            }
+                        ),
+                        config=config,
+                    )
+                if "__interrupt__" in resumed and resumed["__interrupt__"]:
+                    st.session_state.interrupt_payload = resumed["__interrupt__"][0].value
+                else:
+                    st.session_state.interrupt_payload = None
+                    st.session_state.graph_result = resumed
+                st.rerun()
+    else:
+        st.warning("⏸️ Clarification needed before searching the job market:")
+        questions = payload.get("questions", [])
+        with st.form("clarify_form"):
+            answers: list[str] = []
+            for idx, q in enumerate(questions):
+                ans = st.text_input(f"Q{idx + 1}: {q}", key=f"clarify_q_{idx}")
+                answers.append(ans)
+            submitted = st.form_submit_button("Resume Agent")
+            if submitted:
+                config = {"configurable": {"thread_id": st.session_state.thread_id}}
+                with st.spinner("Resuming workflow..."):
+                    resumed = graph.invoke(Command(resume={"answers": answers}), config=config)
+                if "__interrupt__" in resumed and resumed["__interrupt__"]:
+                    st.session_state.interrupt_payload = resumed["__interrupt__"][0].value
+                else:
+                    st.session_state.interrupt_payload = None
+                    st.session_state.graph_result = resumed
+                st.rerun()
 
 # Render Final Structured Market Brief + Visual Analytics
 if st.session_state.graph_result and st.session_state.graph_result.get("brief"):

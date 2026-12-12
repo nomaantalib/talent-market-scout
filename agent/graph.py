@@ -7,6 +7,7 @@ from langgraph.graph import END, START, StateGraph
 from agent.checkpoint import create_checkpointer, create_memory_store
 from agent.nodes import (
     analyze_batch_node,
+    approve_plan_node,
     broaden_search_node,
     clarify_node,
     dispatch_batches_node,
@@ -26,6 +27,7 @@ def build_scout_graph(checkpointer=None, store=None):
     builder.add_node("intake", intake_node)
     builder.add_node("clarify", clarify_node)
     builder.add_node("plan_search", plan_search_node)
+    builder.add_node("approve_plan", approve_plan_node)
     builder.add_node("fetch_jobs", fetch_jobs_node)
     builder.add_node("broaden_search", broaden_search_node)
     builder.add_node("dispatch_batches", dispatch_batches_node)
@@ -39,7 +41,8 @@ def build_scout_graph(checkpointer=None, store=None):
         {"clarify": "clarify", "plan_search": "plan_search"},
     )
     builder.add_edge("clarify", "plan_search")
-    builder.add_edge("plan_search", "fetch_jobs")
+    builder.add_edge("plan_search", "approve_plan")
+    builder.add_edge("approve_plan", "fetch_jobs")
     builder.add_conditional_edges(
         "fetch_jobs",
         route_after_fetch,

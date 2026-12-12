@@ -21,20 +21,29 @@ def run_scout(query: str, auto_answers: list[str] | None = None, out_dir: str | 
 
     result = graph.invoke({"raw_query": query, "thread_id": thread_id}, config=config)
 
-    if "__interrupt__" in result and result["__interrupt__"]:
+    while "__interrupt__" in result and result["__interrupt__"]:
         payload = result["__interrupt__"][0].value
-        questions = payload.get("questions", [])
-        print("\n[PAUSE - Clarification Needed]")
-        answers: list[str] = []
-        for idx, q in enumerate(questions):
-            print(f"  Q{idx + 1}: {q}")
-            if auto_answers and idx < len(auto_answers):
-                ans = auto_answers[idx]
-                print(f"  A{idx + 1} (auto): {ans}")
-            else:
-                ans = input(f"  A{idx + 1}: ").strip()
-            answers.append(ans)
-        result = graph.invoke(Command(resume={"answers": answers}), config=config)
+        if payload.get("type") == "search_plan_approval":
+            plan = payload.get("search_plan", {})
+            print("\n[PAUSE #2 - Search Plan Approval]")
+            print(
+                f"  Plan: titles={plan.get('title_variants')}, location='{plan.get('location')}', "
+                f"country='{plan.get('country')}', max_days_old={plan.get('max_days_old')}, target={plan.get('target_count')}"
+            )
+            result = graph.invoke(Command(resume={"approved": True}), config=config)
+        else:
+            questions = payload.get("questions", [])
+            print("\n[PAUSE #1 - Clarification Needed]")
+            answers: list[str] = []
+            for idx, q in enumerate(questions):
+                print(f"  Q{idx + 1}: {q}")
+                if auto_answers and idx < len(auto_answers):
+                    ans = auto_answers[idx]
+                    print(f"  A{idx + 1} (auto): {ans}")
+                else:
+                    ans = input(f"  A{idx + 1}: ").strip()
+                answers.append(ans)
+            result = graph.invoke(Command(resume={"answers": answers}), config=config)
 
     brief = result["brief"]
     md_text = result["brief_markdown"]

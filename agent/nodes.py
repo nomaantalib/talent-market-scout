@@ -193,6 +193,7 @@ def clarify_node(state: ScoutState) -> dict[str, Any]:
 
     user_reply = interrupt(
         {
+            "type": "clarification",
             "questions": questions,
             "current_role": req.role,
             "current_location": req.location,
@@ -283,6 +284,46 @@ def plan_search_node(state: ScoutState) -> dict[str, Any]:
         "og_tokens_saved": state.get("og_tokens_saved", 0) + resolved.tokens_saved,
         "og_nodes_delivered": (state.get("og_nodes_delivered") or []) + resolved.delivered_ids,
     }
+
+
+def approve_plan_node(state: ScoutState) -> dict[str, Any]:
+    """Step 3b (HITL #2): Pause so user can approve or edit the search plan before fetching."""
+    plan = state["search_plan"]
+    assert plan is not None
+
+    decision = interrupt(
+        {
+            "type": "search_plan_approval",
+            "search_plan": plan.model_dump(),
+        }
+    )
+
+    if isinstance(decision, dict):
+        variants_raw = decision.get("title_variants", plan.title_variants)
+        if isinstance(variants_raw, str):
+            variants = [v.strip() for v in variants_raw.split(",") if v.strip()]
+        elif isinstance(variants_raw, list):
+            variants = [str(v).strip() for v in variants_raw if str(v).strip()]
+        else:
+            variants = plan.title_variants
+
+        updated_plan = plan.model_copy(
+            update={
+                "title_variants": variants[:4] or plan.title_variants,
+                "location": str(decision.get("location", plan.location)).strip(),
+                "max_days_old": int(decision.get("max_days_old", plan.max_days_old)),
+                "target_count": int(decision.get("target_count", plan.target_count)),
+            }
+        )
+        edited = updated_plan != plan
+        assumptions = (
+            [f"User edited search plan before fetching: {updated_plan.title_variants} in '{updated_plan.location}'."]
+            if edited
+            else []
+        )
+        return {"search_plan": updated_plan, "assumptions": assumptions}
+
+    return {}
 
 
 def fetch_jobs_node(state: ScoutState) -> dict[str, Any]:

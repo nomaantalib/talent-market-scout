@@ -1,5 +1,7 @@
 """End-to-end graph tests: clear request, >200 batching, search broadening, and prompt injection."""
 
+from langgraph.types import Command
+
 from agent.graph import build_scout_graph
 
 
@@ -40,8 +42,12 @@ def test_clear_request_skips_pause_and_handles_large_batch_and_injection(monkeyp
 
     graph = build_scout_graph()
     config = {"configurable": {"thread_id": "clear-test-1"}}
-    result = graph.invoke({"raw_query": "Data Analyst, Bangalore", "thread_id": "clear-test-1"}, config=config)
+    paused = graph.invoke({"raw_query": "Data Analyst, Bangalore", "thread_id": "clear-test-1"}, config=config)
 
+    # Clear request skips Step 2 clarification and goes directly to Step 3b search_plan_approval
+    assert "__interrupt__" in paused
+    assert paused["__interrupt__"][0].value["type"] == "search_plan_approval"
+    result = graph.invoke(Command(resume={"approved": True}), config=config)
     assert "__interrupt__" not in result
     brief = result["brief"]
     assert brief is not None
@@ -71,7 +77,9 @@ def test_search_broadening_max_two_retries(monkeypatch):
 
     graph = build_scout_graph()
     config = {"configurable": {"thread_id": "retry-test-1"}}
-    result = graph.invoke({"raw_query": "Quantum Cobol Architect, Mysuru", "thread_id": "retry-test-1"}, config=config)
+    paused = graph.invoke({"raw_query": "Quantum Cobol Architect, Mysuru", "thread_id": "retry-test-1"}, config=config)
+    assert paused["__interrupt__"][0].value["type"] == "search_plan_approval"
+    result = graph.invoke(Command(resume={"approved": True}), config=config)
 
     assert calls["n"] == 3  # initial fetch + 2 broadening retries
     brief = result["brief"]
