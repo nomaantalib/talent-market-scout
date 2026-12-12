@@ -51,12 +51,9 @@ class BriefNarrativeOutput(BaseModel):
     summary: str = Field(..., description="2-3 sentence executive summary of the market")
     suggested_title: str = Field(..., description="Recommended job title for the job description")
     salary_band: str = Field(..., description="Recommended salary band or 'Undisclosed — benchmark with candidates'")
-    insight_findings: list[str] = Field(
-        default_factory=list,
-        min_length=2,
-        max_length=5,
-        description="Concise insight sentences grounded in the verified metrics",
-    )
+    demand_insight: str = Field(..., description="One concise insight about posting volume and top employers")
+    compensation_insight: str = Field(..., description="One concise insight about salary range and disclosure rate")
+    skills_insight: str = Field(..., description="One concise insight about the most requested skills")
 
 
 def get_og_engine() -> OGContextEngine:
@@ -484,27 +481,21 @@ def synthesize_brief_node(state: ScoutState, store: BaseStore | None = None) -> 
             ),
             suggested_title=req.role,
             salary_band=sal_str,
-            insight_findings=[
-                f"Found {demand.total_postings} unique postings ({demand.recent_30d_count} posted in the last 30 days).",
-                f"Compensation is disclosed in {comp.disclosed_count} of {comp.total_count} postings ({comp.disclosure_rate:.1f}%).",
-                f"Most frequently requested skills: {', '.join(top_skill_names[:5]) or 'N/A'}.",
-            ],
+            demand_insight=f"Found {demand.total_postings} unique postings ({demand.recent_30d_count} posted in the last 30 days).",
+            compensation_insight=f"Compensation is disclosed in {comp.disclosed_count} of {comp.total_count} postings ({comp.disclosure_rate:.1f}%).",
+            skills_insight=f"Most frequently requested skills: {', '.join(top_skill_names[:5]) or 'N/A'}.",
         )
 
     insights: list[InsightItem] = [
         InsightItem(
-            finding=narrative.insight_findings[0] if narrative.insight_findings else f"{demand.total_postings} active postings found.",
+            finding=narrative.demand_insight,
             dimension="Demand",
             confidence=compute_confidence(demand.total_postings),
             postings_count=demand.total_postings,
             evidence_ids=evidence_ids,
         ),
         InsightItem(
-            finding=(
-                narrative.insight_findings[1]
-                if len(narrative.insight_findings) > 1
-                else f"Salary disclosed in {comp.disclosed_count}/{comp.total_count} postings."
-            ),
+            finding=narrative.compensation_insight,
             dimension="Compensation",
             confidence=compute_confidence(
                 demand.total_postings,
@@ -515,11 +506,7 @@ def synthesize_brief_node(state: ScoutState, store: BaseStore | None = None) -> 
             evidence_ids=evidence_ids,
         ),
         InsightItem(
-            finding=(
-                narrative.insight_findings[2]
-                if len(narrative.insight_findings) > 2
-                else f"Lead skills: {', '.join(top_skill_names[:4])}."
-            ),
+            finding=narrative.skills_insight,
             dimension="Skills",
             confidence=compute_confidence(demand.total_postings),
             postings_count=demand.total_postings,

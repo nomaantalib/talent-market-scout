@@ -1,0 +1,184 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore market for Data Analysts shows robust demand with 50 active postings from 44 unique employers over the last 30 days. Competition for talent is high, driven by major employers like Eurofins and IBM. Candidates frequently need proficiency in core technical skills such as SQL, Python, and Power BI.",
+  "insights": [
+    {
+      "finding": "High demand with 50 active postings across 44 distinct employers, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492).",
+      "dimension": "Demand",
+      "confidence": "High",
+      "postings_count": 50,
+      "evidence_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915"
+      ]
+    },
+    {
+      "finding": "Limited salary transparency with only 6 out of 50 postings disclosing compensation, showing a median annual salary of INR 1,275,000 and a Q3 of INR 6,262,500 (Evidence IDs: 5987239980, 5972370915).",
+      "dimension": "Compensation",
+      "confidence": "Medium",
+      "postings_count": 6,
+      "evidence_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915"
+      ]
+    },
+    {
+      "finding": "SQL is the dominant required skill appearing in 4 postings, followed by Power BI, Python, ETL, and Statistics each requested in multiple roles (Evidence IDs: 5969568911, 5983734064).",
+      "dimension": "Skills",
+      "confidence": "High",
+      "postings_count": 50,
+      "evidence_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915"
+      ]
+    }
+  ],
+  "compensation": {
+    "currency": "INR",
+    "period": "annual",
+    "disclosed_count": 6,
+    "total_count": 50,
+    "disclosure_rate": 12.0,
+    "minimum": 600000.0,
+    "q1": 975000.0,
+    "median": 1275000.0,
+    "q3": 6262500.0,
+    "maximum": 19200000.0,
+    "unavailable_reason": null
+  },
+  "top_skills": [
+    {
+      "skill": "SQL",
+      "postings_count": 4,
+      "share_pct": 8.0
+    },
+    {
+      "skill": "Power BI",
+      "postings_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "Python",
+      "postings_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "ETL",
+      "postings_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "Statistics",
+      "postings_count": 2,
+      "share_pct": 4.0
+    },
+    {
+      "skill": "Spark",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Azure",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "DAX",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "UPI",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "SAS",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "PySpark",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Databricks",
+      "postings_count": 1,
+      "share_pct": 2.0
+    }
+  ],
+  "top_employers": [
+    {
+      "employer": "Eurofins GSC IT DC",
+      "postings_count": 3
+    },
+    {
+      "employer": "Smiths Detection",
+      "postings_count": 2
+    },
+    {
+      "employer": "IBM",
+      "postings_count": 2
+    },
+    {
+      "employer": "Euromonitor",
+      "postings_count": 2
+    },
+    {
+      "employer": "HyrHub",
+      "postings_count": 2
+    },
+    {
+      "employer": "India\u2019s first online school",
+      "postings_count": 1
+    },
+    {
+      "employer": "ascendion",
+      "postings_count": 1
+    },
+    {
+      "employer": "Gururo",
+      "postings_count": 1
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "INR 975,000 - INR 6,262,500 annual (Median: INR 1,275,000, 6 postings disclosed)",
+    "top_skills": [
+      "SQL",
+      "Power BI",
+      "Python",
+      "ETL",
+      "Statistics"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "one_line_reason": "50 active postings across 44 distinct employers indicate strong competition for talent."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 50,
+    "postings_analysed": 50,
+    "search_retries": 0,
+    "assumptions": [],
+    "warnings": [],
+    "og_context_stats": {
+      "tokens_delivered": 864,
+      "tokens_saved_vs_full_load": 4536,
+      "nodes_delivered": 8
+    }
+  }
+}
