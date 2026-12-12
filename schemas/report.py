@@ -78,76 +78,133 @@ class MarketBrief(BaseModel):
     run_notes: RunNotes
 
     def to_markdown(self) -> str:
+        comp = self.compensation
+        median_str = (
+            f"{comp.median:,.0f} {comp.currency}/yr"
+            if comp.median is not None
+            else "Undisclosed"
+        )
+        og = self.run_notes.og_context_stats
+        og_summary = (
+            f"{og.get('tokens_delivered', 0):,} tokens delivered "
+            f"({og.get('tokens_saved_vs_full_load', 0):,} saved vs full load)"
+            if og
+            else "N/A"
+        )
+
         lines: list[str] = [
             f"# Talent Market Brief: {self.role} — {self.location}",
             "",
-            "## Summary",
+            "## Market Snapshot",
+            "| Metric | Value |",
+            "| :--- | :--- |",
+            f"| **Target Role** | {self.role} |",
+            f"| **Target Location** | {self.location} |",
+            f"| **Postings Analysed** | {self.run_notes.postings_analysed} (fetched: {self.run_notes.postings_fetched}) |",
+            f"| **Hiring Outlook** | **{self.hiring_outlook.label}** |",
+            f"| **Median Annual Pay** | {median_str} |",
+            f"| **Salary Disclosure** | {comp.disclosed_count}/{comp.total_count} ({comp.disclosure_rate:.1f}%) |",
+            f"| **.OG Context Efficiency** | {og_summary} |",
+            "",
+            "## Executive Summary",
             self.summary,
             "",
             f"## Hiring Outlook: **{self.hiring_outlook.label}**",
             f"> {self.hiring_outlook.one_line_reason}",
             "",
-            "## Key Insights",
+            "## Key Insights & Evidence",
+            "| Dimension | Confidence | Sample | Finding | Evidence IDs |",
+            "| :--- | :---: | :---: | :--- | :--- |",
         ]
         for item in self.insights:
-            ev = ", ".join(item.evidence_ids[:3]) if item.evidence_ids else "N/A"
+            ev = ", ".join(f"`{eid}`" for eid in item.evidence_ids[:3]) if item.evidence_ids else "N/A"
+            safe_finding = item.finding.replace("|", "\\|")
             lines.append(
-                f"- **[{item.confidence} | {item.postings_count} postings]** ({item.dimension}) "
-                f"{item.finding} _(evidence: {ev})_"
+                f"| **{item.dimension}** | `{item.confidence}` | {item.postings_count} | {safe_finding} | {ev} |"
             )
 
-        lines.extend(["", "## Compensation"])
-        comp = self.compensation
+        lines.extend(["", "## Compensation Benchmark"])
         if comp.median is not None:
             lines.extend(
                 [
-                    f"- **Currency / Period:** {comp.currency} ({comp.period})",
-                    f"- **Disclosure Rate:** {comp.disclosed_count}/{comp.total_count} ({comp.disclosure_rate:.1f}%)",
-                    f"- **Range (Min / Q1 / Median / Q3 / Max):** "
-                    f"{comp.minimum:,.0f} / {comp.q1:,.0f} / {comp.median:,.0f} / {comp.q3:,.0f} / {comp.maximum:,.0f} {comp.currency}",
+                    "| Statistic | Amount |",
+                    "| :--- | :--- |",
+                    f"| **Currency & Period** | {comp.currency} ({comp.period}) |",
+                    f"| **Disclosure Rate** | {comp.disclosed_count} of {comp.total_count} postings ({comp.disclosure_rate:.1f}%) |",
+                    f"| **Minimum** | {comp.minimum:,.0f} {comp.currency} |",
+                    f"| **Q1 (25th Percentile)** | {comp.q1:,.0f} {comp.currency} |",
+                    f"| **Median (50th Percentile)** | **{comp.median:,.0f} {comp.currency}** |",
+                    f"| **Q3 (75th Percentile)** | {comp.q3:,.0f} {comp.currency} |",
+                    f"| **Maximum** | {comp.maximum:,.0f} {comp.currency} |",
                 ]
             )
         else:
             lines.append(
-                f"- **Salary Data:** Unavailable ({comp.unavailable_reason or 'no postings disclosed pay'})."
+                f"> **Salary Data Unavailable:** {comp.unavailable_reason or 'No postings disclosed pay.'} "
+                "(Missing salaries are never fabricated.)"
             )
 
         lines.extend(["", "## Top Requested Skills"])
         if self.top_skills:
-            for sk in self.top_skills[:10]:
-                lines.append(f"- **{sk.skill}**: {sk.postings_count} postings ({sk.share_pct:.1f}%)")
+            lines.extend(
+                [
+                    "| Rank | Skill | Postings | Share |",
+                    "| :---: | :--- | :---: | :---: |",
+                ]
+            )
+            for idx, sk in enumerate(self.top_skills[:10], start=1):
+                lines.append(f"| {idx} | **{sk.skill}** | {sk.postings_count} | {sk.share_pct:.1f}% |")
         else:
-            lines.append("- No clear skill signals extracted.")
+            lines.append("- No clear skill signals extracted from the sampled postings.")
 
         lines.extend(["", "## Top Hiring Employers"])
         if self.top_employers:
-            for emp in self.top_employers[:5]:
-                lines.append(f"- **{emp.employer}**: {emp.postings_count} postings")
+            total_p = max(1, self.run_notes.postings_analysed)
+            lines.extend(
+                [
+                    "| Rank | Employer | Active Postings | Share |",
+                    "| :---: | :--- | :---: | :---: |",
+                ]
+            )
+            for idx, emp in enumerate(self.top_employers[:5], start=1):
+                share = (emp.postings_count / total_p) * 100.0
+                lines.append(f"| {idx} | **{emp.employer}** | {emp.postings_count} | {share:.1f}% |")
         else:
             lines.append("- No employer data available.")
 
         lines.extend(
             [
                 "",
-                "## Recommendations",
+                "## Client Recommendations (JD & Offer Strategy)",
                 f"- **Suggested Job Title:** {self.recommendations.suggested_title}",
                 f"- **Recommended Salary Band:** {self.recommendations.salary_band}",
-                f"- **Lead Skills for JD:** {', '.join(self.recommendations.top_skills) or 'N/A'}",
+                f"- **Lead Skills for Job Description:** {', '.join(self.recommendations.top_skills) or 'N/A'}",
                 "",
-                "## Run Notes",
-                f"- **Postings Fetched / Analysed:** {self.run_notes.postings_fetched} / {self.run_notes.postings_analysed}",
-                f"- **Search Broadening Retries:** {self.run_notes.search_retries}",
+                "## Run Notes & Audit Trail",
+                f"- **Postings Fetched / Analysed:** {self.run_notes.postings_fetched} fetched → {self.run_notes.postings_analysed} unique analysed",
+                f"- **Search Broadening Retries:** {self.run_notes.search_retries} (max 2)",
             ]
         )
+        if og:
+            lines.append(
+                f"- **.OG Context Engine:** {og.get('nodes_delivered', 0)} nodes delivered "
+                f"({og.get('tokens_delivered', 0):,} tokens vs {og.get('tokens_delivered', 0) + og.get('tokens_saved_vs_full_load', 0):,} full-corpus tokens; "
+                f"**{og.get('tokens_saved_vs_full_load', 0):,} tokens saved**)"
+            )
         if self.run_notes.questions_asked:
-            lines.append("- **Clarifying Q&A:**")
-            for q, a in zip(self.run_notes.questions_asked, self.run_notes.answers_given):
-                lines.append(f"  - Q: {q} -> A: {a}")
+            lines.extend(
+                [
+                    "",
+                    "### Clarifying Questions & User Answers (HITL)",
+                    "| # | Question Asked | User Answer |",
+                    "| :---: | :--- | :--- |",
+                ]
+            )
+            for idx, (q, a) in enumerate(zip(self.run_notes.questions_asked, self.run_notes.answers_given), start=1):
+                lines.append(f"| {idx} | {q.replace('|', '\\|')} | {a.replace('|', '\\|')} |")
         if self.run_notes.assumptions:
             lines.append(f"- **Assumptions:** {'; '.join(self.run_notes.assumptions)}")
         if self.run_notes.warnings:
             lines.append(f"- **Warnings:** {'; '.join(self.run_notes.warnings)}")
-        if self.run_notes.og_context_stats:
-            lines.append(f"- **.OG Context Stats:** {self.run_notes.og_context_stats}")
 
         return "\n".join(lines) + "\n"

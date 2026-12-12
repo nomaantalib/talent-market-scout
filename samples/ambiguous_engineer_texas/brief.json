@@ -1,10 +1,10 @@
 {
   "role": "Software Engineer",
   "location": "Austin, TX",
-  "summary": "The Austin, TX market for Software Engineer roles demonstrates robust demand with 50 active postings across 26 distinct employers. Compensation is highly transparent with full salary disclosure, showing a median annual salary of $148,850.31. Confidence is High due to extensive posting volume and complete salary disclosures.",
+  "summary": "The talent market for Software Engineers in Austin, TX is highly active with 50 relevant postings across 26 distinct employers, led by Elastic and Oracle Corporation. Compensation is highly transparent with 100% salary disclosure and a median annual salary of $148,850.31, reflecting a competitive hiring landscape. High confidence is supported by robust data completeness and consistent employer demand.",
   "insights": [
     {
-      "finding": "High demand driven by 50 active postings from 26 unique employers, led by Elastic (12) and Oracle Corporation (4), supported by evidence IDs 5996272974 and 5996272946.",
+      "finding": "Demand is robust with 50 postings from 26 unique employers, led by Elastic (12) and Oracle Corporation (4), indicating strong market competition (Confidence: High; Postings: 50; Evidence IDs: 5996272974, 5996272946).",
       "dimension": "Demand",
       "confidence": "High",
       "postings_count": 50,
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "finding": "Compensation is highly competitive with a 100% disclosure rate across all 50 postings, reflecting a median of $148,850.31 and a Q3 of $185,718.75 as seen in evidence IDs 5975947797 and 5994772344.",
+      "finding": "Compensation data is fully disclosed across all analyzed postings, with a median annual salary of $148,850.31 and a Q1-Q3 range of $121,903.30 to $185,718.75 (Confidence: High; Postings: 50; Evidence IDs: 5975947797, 5994772344).",
       "dimension": "Compensation",
       "confidence": "High",
       "postings_count": 50,
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "finding": "Core technical requirements heavily favor Java and Python, appearing in multiple postings alongside specialized tools like TypeScript and dbt, referenced in evidence ID 5996233668.",
+      "finding": "Core technical requirements are centered around backend and full-stack development, with Java and Python leading the top skills demand followed by TypeScript, dbt, and GCP (Confidence: High; Postings: 50; Evidence IDs: 5996233668).",
       "dimension": "Skills",
       "confidence": "High",
       "postings_count": 50,
@@ -49,8 +49,8 @@
     "disclosed_count": 50,
     "total_count": 50,
     "disclosure_rate": 100.0,
-    "minimum": 84626.0,
-    "q1": 118412.17,
+    "minimum": 96039.34,
+    "q1": 121903.3,
     "median": 148850.31,
     "q3": 185718.75,
     "maximum": 238504.17,
@@ -78,11 +78,6 @@
       "share_pct": 4.0
     },
     {
-      "skill": "Machine Learning",
-      "postings_count": 2,
-      "share_pct": 4.0
-    },
-    {
       "skill": "GCP",
       "postings_count": 2,
       "share_pct": 4.0
@@ -91,6 +86,11 @@
       "skill": "React",
       "postings_count": 2,
       "share_pct": 4.0
+    },
+    {
+      "skill": "Machine Learning",
+      "postings_count": 1,
+      "share_pct": 2.0
     },
     {
       "skill": "CI/CD",
@@ -139,13 +139,13 @@
   ],
   "recommendations": {
     "suggested_title": "Software Engineer",
-    "salary_band": "$118,412 - $185,719 USD annual (Median: $148,850)",
+    "salary_band": "$121,903 - $185,719 USD annual",
     "top_skills": [
       "Java",
       "Python",
       "TypeScript",
       "dbt",
-      "Machine Learning"
+      "GCP"
     ]
   },
   "hiring_outlook": {
@@ -154,8 +154,8 @@
   },
   "run_notes": {
     "questions_asked": [
-      "What specific type of engineer are you looking to hire (e.g., Software Engineer, Civil Engineer, DevOps)?",
-      "Which specific city or metropolitan area in Texas is this role located in?"
+      "What specific type of engineering role are you hiring for (e.g., Software, Mechanical, Civil)?",
+      "Which specific city or metro area in Texas are you targeting for this role?"
     ],
     "answers_given": [
       "Software Engineer",

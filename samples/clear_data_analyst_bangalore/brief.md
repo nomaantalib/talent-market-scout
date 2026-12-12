@@ -1,46 +1,69 @@
 # Talent Market Brief: Data Analyst — Bangalore
 
-## Summary
-The Bangalore market for Data Analysts shows robust demand with 50 active postings from 44 unique employers over the last 30 days. Competition for talent is high, driven by major employers like Eurofins and IBM. Candidates frequently need proficiency in core technical skills such as SQL, Python, and Power BI.
+## Market Snapshot
+| Metric | Value |
+| :--- | :--- |
+| **Target Role** | Data Analyst |
+| **Target Location** | Bangalore |
+| **Postings Analysed** | 50 (fetched: 50) |
+| **Hiring Outlook** | **Competitive** |
+| **Median Annual Pay** | 1,275,000 INR/yr |
+| **Salary Disclosure** | 6/50 (12.0%) |
+| **.OG Context Efficiency** | 864 tokens delivered (4,536 saved vs full load) |
+
+## Executive Summary
+The Bangalore market for Data Analysts demonstrates strong demand with 50 active postings across 44 unique employers. Compensation data is available for a small subset of roles, showing a median salary of INR 12,75,000. Core technical competencies are heavily centered around SQL, Power BI, and Python.
 
 ## Hiring Outlook: **Competitive**
 > 50 active postings across 44 distinct employers indicate strong competition for talent.
 
-## Key Insights
-- **[High | 50 postings]** (Demand) High demand with 50 active postings across 44 distinct employers, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492). _(evidence: 5969568911, 5983734064, 5989783492)_
-- **[Medium | 6 postings]** (Compensation) Limited salary transparency with only 6 out of 50 postings disclosing compensation, showing a median annual salary of INR 1,275,000 and a Q3 of INR 6,262,500 (Evidence IDs: 5987239980, 5972370915). _(evidence: 5969568911, 5983734064, 5989783492)_
-- **[High | 50 postings]** (Skills) SQL is the dominant required skill appearing in 4 postings, followed by Power BI, Python, ETL, and Statistics each requested in multiple roles (Evidence IDs: 5969568911, 5983734064). _(evidence: 5969568911, 5983734064, 5989783492)_
+## Key Insights & Evidence
+| Dimension | Confidence | Sample | Finding | Evidence IDs |
+| :--- | :---: | :---: | :--- | :--- |
+| **Demand** | `High` | 50 | High demand observed with 50 relevant postings driven by 44 unique employers, led by Eurofins GSC IT DC, Smiths Detection, and IBM (evidence_ids: ['5969568911', '5983734064', '5989783492', '5987239980', '5972370915']). | `5969568911`, `5983734064`, `5989783492` |
+| **Compensation** | `Medium` | 6 | Salary disclosures are sparse with only 6 out of 50 postings providing figures, yielding a verified median of INR 12,75,000 (evidence_ids: ['5969568911', '5983734064', '5989783492', '5987239980', '5972370915']). | `5969568911`, `5983734064`, `5989783492` |
+| **Skills** | `High` | 50 | SQL is the most dominant required skill appearing in 4 postings, followed closely by Power BI, Python, ETL, and Statistics (evidence_ids: ['5969568911', '5983734064', '5989783492', '5987239980', '5972370915']). | `5969568911`, `5983734064`, `5989783492` |
 
-## Compensation
-- **Currency / Period:** INR (annual)
-- **Disclosure Rate:** 6/50 (12.0%)
-- **Range (Min / Q1 / Median / Q3 / Max):** 600,000 / 975,000 / 1,275,000 / 6,262,500 / 19,200,000 INR
+## Compensation Benchmark
+| Statistic | Amount |
+| :--- | :--- |
+| **Currency & Period** | INR (annual) |
+| **Disclosure Rate** | 6 of 50 postings (12.0%) |
+| **Minimum** | 600,000 INR |
+| **Q1 (25th Percentile)** | 975,000 INR |
+| **Median (50th Percentile)** | **1,275,000 INR** |
+| **Q3 (75th Percentile)** | 6,262,500 INR |
+| **Maximum** | 19,200,000 INR |
 
 ## Top Requested Skills
-- **SQL**: 4 postings (8.0%)
-- **Power BI**: 2 postings (4.0%)
-- **Python**: 2 postings (4.0%)
-- **ETL**: 2 postings (4.0%)
-- **Statistics**: 2 postings (4.0%)
-- **Spark**: 1 postings (2.0%)
-- **Azure**: 1 postings (2.0%)
-- **DAX**: 1 postings (2.0%)
-- **UPI**: 1 postings (2.0%)
-- **SAS**: 1 postings (2.0%)
+| Rank | Skill | Postings | Share |
+| :---: | :--- | :---: | :---: |
+| 1 | **SQL** | 4 | 8.0% |
+| 2 | **Power BI** | 2 | 4.0% |
+| 3 | **Python** | 2 | 4.0% |
+| 4 | **ETL** | 2 | 4.0% |
+| 5 | **Statistics** | 2 | 4.0% |
+| 6 | **Spark** | 1 | 2.0% |
+| 7 | **Azure** | 1 | 2.0% |
+| 8 | **SAS** | 1 | 2.0% |
+| 9 | **PySpark** | 1 | 2.0% |
+| 10 | **Databricks** | 1 | 2.0% |
 
 ## Top Hiring Employers
-- **Eurofins GSC IT DC**: 3 postings
-- **Smiths Detection**: 2 postings
-- **IBM**: 2 postings
-- **Euromonitor**: 2 postings
-- **HyrHub**: 2 postings
+| Rank | Employer | Active Postings | Share |
+| :---: | :--- | :---: | :---: |
+| 1 | **Eurofins GSC IT DC** | 3 | 6.0% |
+| 2 | **Smiths Detection** | 2 | 4.0% |
+| 3 | **IBM** | 2 | 4.0% |
+| 4 | **Euromonitor** | 2 | 4.0% |
+| 5 | **HyrHub** | 2 | 4.0% |
 
-## Recommendations
+## Client Recommendations (JD & Offer Strategy)
 - **Suggested Job Title:** Data Analyst
-- **Recommended Salary Band:** INR 975,000 - INR 6,262,500 annual (Median: INR 1,275,000, 6 postings disclosed)
-- **Lead Skills for JD:** SQL, Power BI, Python, ETL, Statistics
+- **Recommended Salary Band:** INR 9,75,000 - 62,62,500 (Median: INR 12,75,000)
+- **Lead Skills for Job Description:** SQL, Power BI, Python, ETL, Statistics
 
-## Run Notes
-- **Postings Fetched / Analysed:** 50 / 50
-- **Search Broadening Retries:** 0
-- **.OG Context Stats:** {'tokens_delivered': 864, 'tokens_saved_vs_full_load': 4536, 'nodes_delivered': 8}
+## Run Notes & Audit Trail
+- **Postings Fetched / Analysed:** 50 fetched → 50 unique analysed
+- **Search Broadening Retries:** 0 (max 2)
+- **.OG Context Engine:** 8 nodes delivered (864 tokens vs 5,400 full-corpus tokens; **4,536 tokens saved**)
