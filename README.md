@@ -41,6 +41,30 @@ flowchart TD
 
 ---
 
+## App Overview & Live Screenshots
+
+The Streamlit web app (`app.py`) provides an interactive interface for Customer Success Managers (CSMs) to run talent market intelligence queries, answer clarifying questions when a request is ambiguous, inspect `.og` context token savings, explore visual market breakdowns, and export the final brief in Markdown or JSON.
+
+### 1. Human-in-the-Loop (HITL) Clarification Pause
+When an ambiguous request such as `"Engineer, Texas"` is submitted, LangGraph pauses execution via `interrupt()` and renders 1–3 targeted clarifying questions in the UI. Once the user submits answers (e.g., `"Software Engineer"` and `"Austin, TX"`), the graph resumes on the exact same `thread_id` using `Command(resume=...)`.
+
+![HITL Clarification Pause](assets/screenshots/hitl_pause.png)
+
+### 2. Visual Market Breakdown & `.OG` Context Telemetry
+After fetching, normalizing, and deduplicating real Adzuna postings, the dashboard displays top-level KPIs (**Postings Analysed**, **Hiring Outlook**, **Median Annual Pay**, and **`.OG` Tokens Saved**) alongside an expandable **`.OG` Context Engine Telemetry** panel (`864 tokens` delivered across `8 nodes` vs `5,400 baseline tokens` — an **84.0% reduction**) and three Altair donut charts built from verified counts:
+- **Salary Disclosure Rate** (`Disclosed` vs `Undisclosed`)
+- **Hiring Employer Share** (Top 5 employers + `Other Employers`)
+- **Top 6 Skills (Posting Mentions)**
+
+![Dashboard Metrics, .OG Telemetry & Donut Charts](assets/screenshots/dashboard_charts.png)
+
+### 3. Structured Evidence-Backed Market Brief
+The full report is rendered in structured Markdown tables (**Market Snapshot**, **Key Insights & Evidence** with calibrated `High` / `Medium` / `Low` confidence tags and traceable Adzuna `evidence_ids`, **Compensation Benchmark**, **Top Requested Skills**, **Top Hiring Employers**, **Client Recommendations**, and **Run Notes & Audit Trail**) with one-click **Markdown** and **JSON** download buttons.
+
+![Structured Market Brief & Evidence Table](assets/screenshots/market_brief.png)
+
+---
+
 ## Setup & How to Run
 
 ### 1. Clone & Create Virtual Environment
