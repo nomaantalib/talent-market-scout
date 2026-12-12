@@ -12,7 +12,7 @@
 | **.OG Context Efficiency** | 864 tokens delivered vs 5,400 baseline (4,536 saved · 84.0% reduction) |
 
 ## Executive Summary
-The talent market for Software Engineers in Austin, TX is highly competitive, driven by 50 active postings from 26 distinct employers led by Elastic and Oracle. Compensation is fully transparent with a median annual salary of $148,850.31, supported by robust demand for core backend and full-stack capabilities.
+The Austin, TX talent market for Software Engineers shows robust activity with 50 active postings from 26 unique employers led by Elastic and Oracle Corporation. Compensation is fully transparent with a median salary of $148,850 and strong demand for backend and cloud technologies like Java, Python, and GCP. High posting volume indicates a competitive hiring landscape requiring strategic candidate engagement.
 
 ## Hiring Outlook: **Competitive**
 > 50 active postings across 26 distinct employers indicate strong competition for talent.
@@ -20,9 +20,9 @@ The talent market for Software Engineers in Austin, TX is highly competitive, dr
 ## Key Insights & Evidence
 | Dimension | Confidence | Sample | Finding | Evidence IDs |
 | :--- | :---: | :---: | :--- | :--- |
-| **Demand** | `High` | 50 | High demand observed with 50 relevant postings across 26 unique employers, led by Elastic (12) and Oracle Corporation (4) (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946', '5975947797']). | `5996272974`, `5996272946`, `5975947797` |
-| **Compensation** | `High` | 50 | Salaries are fully disclosed across all analyzed postings with a median annual base of $148,850.31 and a Q1-Q3 spread of $121,903.30 to $185,718.75 (Confidence: High; Postings: 50; Evidence IDs: ['5994772344', '5996233668']). | `5996272974`, `5996272946`, `5975947797` |
-| **Skills** | `High` | 50 | Top requested technical skills include Java and Python (5 mentions each), followed by TypeScript, dbt, GCP, and React (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946']). | `5996272974`, `5996272946`, `5975947797` |
+| **Demand** | `High` | 50 | High demand is driven by 50 active postings across 26 distinct employers, with Elastic leading hiring volumes (12 postings) based on evidence 5996272974 and 5996272946. | `5996272974`, `5996272946`, `5975947797` |
+| **Compensation** | `High` | 50 | Compensation is highly competitive with 100% salary disclosure, a median of $148,850, and a Q3 of $185,718 supported by evidence 5975947797 and 5994772344. | `5996272974`, `5996272946`, `5975947797` |
+| **Skills** | `High` | 50 | Core technical requirements heavily favor Java and Python, complemented by modern web frameworks and cloud infrastructure such as TypeScript, React, and GCP as noted in evidence 5996233668. | `5996272974`, `5996272946`, `5975947797` |
 
 ## Compensation Benchmark
 | Statistic | Amount |
@@ -71,5 +71,5 @@ The talent market for Software Engineers in Austin, TX is highly competitive, dr
 ### Clarifying Questions & User Answers (HITL)
 | # | Question Asked | User Answer |
 | :---: | :--- | :--- |
-| 1 | What specific engineering discipline are you looking for (e.g., Software, Mechanical, Civil)? | Software Engineer |
-| 2 | Which city or metro area in Texas would you like to target? | Austin, TX |
+| 1 | What specific type of engineering role are you hiring for (e.g., Software Engineer, DevOps Engineer, Mechanical Engineer)? | Software Engineer |
+| 2 | Which city or specific market in Texas are you targeting for this role? | Austin, TX |

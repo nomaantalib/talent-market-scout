@@ -7,12 +7,12 @@
 | **Target Location** | Bangalore |
 | **Postings Analysed** | 50 (fetched: 50) |
 | **Hiring Outlook** | **Competitive** |
-| **Median Annual Pay** | 1,275,000 INR/yr |
+| **Median Annual Pay** | 15,172 USD/yr |
 | **Salary Disclosure** | 6/50 (12.0%) |
 | **.OG Context Efficiency** | 864 tokens delivered vs 5,400 baseline (4,536 saved · 84.0% reduction) |
 
 ## Executive Summary
-The talent market for Data Analyst in Bangalore exhibits strong employer demand with 50 active postings from 44 unique companies over the past 30 days. Compensation transparency remains relatively low with only 6 disclosed salaries, yielding a median annual salary of INR 1,275,000. Overall hiring conditions are competitive, requiring a strategic approach to secure top analytical talent.
+The talent market for Data Analyst roles in Bangalore shows robust demand with 50 active postings across 44 distinct employers over the past month. Compensation data remains largely undisclosed, with only 6 of 50 postings providing salary details, indicating a market where salary benchmarking directly with candidates is essential.
 
 ## Hiring Outlook: **Competitive**
 > 50 active postings across 44 distinct employers indicate strong competition for talent.
@@ -20,20 +20,20 @@ The talent market for Data Analyst in Bangalore exhibits strong employer demand 
 ## Key Insights & Evidence
 | Dimension | Confidence | Sample | Finding | Evidence IDs |
 | :--- | :---: | :---: | :--- | :--- |
-| **Demand** | `High` | 50 | High demand observed with 50 postings across 44 distinct employers, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492). | `5969568911`, `5983734064`, `5989783492` |
-| **Compensation** | `Medium` | 6 | Salary data is disclosed in 6 out of 50 postings, showing a median annual salary of INR 1,275,000 with a Q1-Q3 range of INR 975,000 to INR 6,262,500 (Evidence IDs: 5987239980, 5972370915). | `5969568911`, `5983734064`, `5989783492` |
-| **Skills** | `High` | 50 | SQL is the dominant foundational skill requested in 4 postings, complemented by Power BI, Python, ETL, and Statistics in supporting roles (Evidence IDs: 5969568911, 5983734064). | `5969568911`, `5983734064`, `5989783492` |
+| **Demand** | `High` | 50 | High market demand is evident with 50 active postings from 44 unique employers over 30 days, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492). | `5969568911`, `5983734064`, `5989783492` |
+| **Compensation** | `Medium` | 6 | Salary disclosure is low at 12 percent (6 of 50 postings), with a reported median of USD 15,172.50, suggesting that competitive offers should be verified directly with candidates (Evidence IDs: 5987239980, 5972370915). | `5969568911`, `5983734064`, `5989783492` |
+| **Skills** | `High` | 50 | Core technical requirements are heavily centered on SQL, Power BI, Python, ETL, and Statistics, which appear as the most requested skills across the verified job postings (Evidence IDs: 5969568911, 5983734064). | `5969568911`, `5983734064`, `5989783492` |
 
 ## Compensation Benchmark
 | Statistic | Amount |
 | :--- | :--- |
-| **Currency & Period** | INR (annual) |
+| **Currency & Period** | USD (annual) |
 | **Disclosure Rate** | 6 of 50 postings (12.0%) |
-| **Minimum** | 600,000 INR |
-| **Q1 (25th Percentile)** | 975,000 INR |
-| **Median (50th Percentile)** | **1,275,000 INR** |
-| **Q3 (75th Percentile)** | 6,262,500 INR |
-| **Maximum** | 19,200,000 INR |
+| **Minimum** | 7,140 USD |
+| **Q1 (25th Percentile)** | 11,602 USD |
+| **Median (50th Percentile)** | **15,172 USD** |
+| **Q3 (75th Percentile)** | 74,524 USD |
+| **Maximum** | 228,480 USD |
 
 ## Top Requested Skills
 | Rank | Skill | Postings | Share |
@@ -45,6 +45,7 @@ The talent market for Data Analyst in Bangalore exhibits strong employer demand 
 | 5 | **Statistics** | 2 | 4.0% |
 | 6 | **Spark** | 1 | 2.0% |
 | 7 | **Azure** | 1 | 2.0% |
+| 8 | **Databricks** | 1 | 2.0% |
 
 ## Top Hiring Employers
 | Rank | Employer | Active Postings | Share |
@@ -57,7 +58,7 @@ The talent market for Data Analyst in Bangalore exhibits strong employer demand 
 
 ## Client Recommendations (JD & Offer Strategy)
 - **Suggested Job Title:** Data Analyst
-- **Recommended Salary Band:** INR 975,000 - 6,262,500 (Median: INR 1,275,000)
+- **Recommended Salary Band:** USD 11,602 - USD 74,524 annual (Median: USD 15,172)
 - **Lead Skills for Job Description:** SQL, Power BI, Python, ETL, Statistics
 
 ## Run Notes & Audit Trail

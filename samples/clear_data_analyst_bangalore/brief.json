@@ -1,10 +1,10 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "The talent market for Data Analyst in Bangalore exhibits strong employer demand with 50 active postings from 44 unique companies over the past 30 days. Compensation transparency remains relatively low with only 6 disclosed salaries, yielding a median annual salary of INR 1,275,000. Overall hiring conditions are competitive, requiring a strategic approach to secure top analytical talent.",
+  "summary": "The talent market for Data Analyst roles in Bangalore shows robust demand with 50 active postings across 44 distinct employers over the past month. Compensation data remains largely undisclosed, with only 6 of 50 postings providing salary details, indicating a market where salary benchmarking directly with candidates is essential.",
   "insights": [
     {
-      "finding": "High demand observed with 50 postings across 44 distinct employers, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492).",
+      "finding": "High market demand is evident with 50 active postings from 44 unique employers over 30 days, led by Eurofins GSC IT DC, Smiths Detection, and IBM (Evidence IDs: 5969568911, 5983734064, 5989783492).",
       "dimension": "Demand",
       "confidence": "High",
       "postings_count": 50,
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "finding": "Salary data is disclosed in 6 out of 50 postings, showing a median annual salary of INR 1,275,000 with a Q1-Q3 range of INR 975,000 to INR 6,262,500 (Evidence IDs: 5987239980, 5972370915).",
+      "finding": "Salary disclosure is low at 12 percent (6 of 50 postings), with a reported median of USD 15,172.50, suggesting that competitive offers should be verified directly with candidates (Evidence IDs: 5987239980, 5972370915).",
       "dimension": "Compensation",
       "confidence": "Medium",
       "postings_count": 6,
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "finding": "SQL is the dominant foundational skill requested in 4 postings, complemented by Power BI, Python, ETL, and Statistics in supporting roles (Evidence IDs: 5969568911, 5983734064).",
+      "finding": "Core technical requirements are heavily centered on SQL, Power BI, Python, ETL, and Statistics, which appear as the most requested skills across the verified job postings (Evidence IDs: 5969568911, 5983734064).",
       "dimension": "Skills",
       "confidence": "High",
       "postings_count": 50,
@@ -44,16 +44,16 @@
     }
   ],
   "compensation": {
-    "currency": "INR",
+    "currency": "USD",
     "period": "annual",
     "disclosed_count": 6,
     "total_count": 50,
     "disclosure_rate": 12.0,
-    "minimum": 600000.0,
-    "q1": 975000.0,
-    "median": 1275000.0,
-    "q3": 6262500.0,
-    "maximum": 19200000.0,
+    "minimum": 7140.0,
+    "q1": 11602.5,
+    "median": 15172.5,
+    "q3": 74523.75,
+    "maximum": 228480.0,
     "unavailable_reason": null
   },
   "top_skills": [
@@ -89,6 +89,11 @@
     },
     {
       "skill": "Azure",
+      "postings_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Databricks",
       "postings_count": 1,
       "share_pct": 2.0
     }
@@ -129,7 +134,7 @@
   ],
   "recommendations": {
     "suggested_title": "Data Analyst",
-    "salary_band": "INR 975,000 - 6,262,500 (Median: INR 1,275,000)",
+    "salary_band": "USD 11,602 - USD 74,524 annual (Median: USD 15,172)",
     "top_skills": [
       "SQL",
       "Power BI",

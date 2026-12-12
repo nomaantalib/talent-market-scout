@@ -1,10 +1,10 @@
 {
   "role": "Software Engineer",
   "location": "Austin, TX",
-  "summary": "The talent market for Software Engineers in Austin, TX is highly competitive, driven by 50 active postings from 26 distinct employers led by Elastic and Oracle. Compensation is fully transparent with a median annual salary of $148,850.31, supported by robust demand for core backend and full-stack capabilities.",
+  "summary": "The Austin, TX talent market for Software Engineers shows robust activity with 50 active postings from 26 unique employers led by Elastic and Oracle Corporation. Compensation is fully transparent with a median salary of $148,850 and strong demand for backend and cloud technologies like Java, Python, and GCP. High posting volume indicates a competitive hiring landscape requiring strategic candidate engagement.",
   "insights": [
     {
-      "finding": "High demand observed with 50 relevant postings across 26 unique employers, led by Elastic (12) and Oracle Corporation (4) (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946', '5975947797']).",
+      "finding": "High demand is driven by 50 active postings across 26 distinct employers, with Elastic leading hiring volumes (12 postings) based on evidence 5996272974 and 5996272946.",
       "dimension": "Demand",
       "confidence": "High",
       "postings_count": 50,
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "finding": "Salaries are fully disclosed across all analyzed postings with a median annual base of $148,850.31 and a Q1-Q3 spread of $121,903.30 to $185,718.75 (Confidence: High; Postings: 50; Evidence IDs: ['5994772344', '5996233668']).",
+      "finding": "Compensation is highly competitive with 100% salary disclosure, a median of $148,850, and a Q3 of $185,718 supported by evidence 5975947797 and 5994772344.",
       "dimension": "Compensation",
       "confidence": "High",
       "postings_count": 50,
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "finding": "Top requested technical skills include Java and Python (5 mentions each), followed by TypeScript, dbt, GCP, and React (Confidence: High; Postings: 50; Evidence IDs: ['5996272974', '5996272946']).",
+      "finding": "Core technical requirements heavily favor Java and Python, complemented by modern web frameworks and cloud infrastructure such as TypeScript, React, and GCP as noted in evidence 5996233668.",
       "dimension": "Skills",
       "confidence": "High",
       "postings_count": 50,
@@ -154,8 +154,8 @@
   },
   "run_notes": {
     "questions_asked": [
-      "What specific engineering discipline are you looking for (e.g., Software, Mechanical, Civil)?",
-      "Which city or metro area in Texas would you like to target?"
+      "What specific type of engineering role are you hiring for (e.g., Software Engineer, DevOps Engineer, Mechanical Engineer)?",
+      "Which city or specific market in Texas are you targeting for this role?"
     ],
     "answers_given": [
       "Software Engineer",

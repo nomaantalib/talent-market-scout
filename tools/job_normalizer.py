@@ -13,6 +13,17 @@ from tools.adzuna import COUNTRY_CURRENCY
 HOURLY_RE = re.compile(r"\b(per hour|/hr|/hour|hourly)\b", re.IGNORECASE)
 MONTHLY_RE = re.compile(r"\b(per month|/mo|/month|monthly)\b", re.IGNORECASE)
 
+# Documented approximate FX rates to USD for cross-market salary normalization
+FX_TO_USD: dict[str, float] = {
+    "USD": 1.0,
+    "INR": 0.0119,  # ~84 INR = 1 USD
+    "GBP": 1.27,
+    "EUR": 1.08,
+    "CAD": 0.72,
+    "AUD": 0.65,
+    "SGD": 0.74,
+}
+
 
 def _detect_pay_period(raw_item: dict[str, Any], s_min: float | None, s_max: float | None) -> str:
     text = f"{raw_item.get('title', '')} {raw_item.get('description', '')}"
@@ -81,8 +92,11 @@ def normalize_adzuna_results(
         s_max = float(raw_max) if isinstance(raw_max, (int, float)) and raw_max > 0 else None
 
         period = _detect_pay_period(item, s_min, s_max) if (s_min or s_max) else "unknown"
-        ann_min = _to_annual(s_min, period)
-        ann_max = _to_annual(s_max, period)
+        ann_min_local = _to_annual(s_min, period)
+        ann_max_local = _to_annual(s_max, period)
+        fx = FX_TO_USD.get(currency, 1.0)
+        ann_min = round(ann_min_local * fx, 2) if ann_min_local is not None else None
+        ann_max = round(ann_max_local * fx, 2) if ann_max_local is not None else None
 
         if not job_id:
             job_id = _make_fingerprint("", url, company, title, location)
@@ -101,7 +115,7 @@ def normalize_adzuna_results(
                 created_at=created_at,
                 salary_min=s_min,
                 salary_max=s_max,
-                salary_currency=currency,
+                salary_currency="USD",
                 salary_period=period,  # type: ignore[arg-type]
                 annual_salary_min=ann_min,
                 annual_salary_max=ann_max,

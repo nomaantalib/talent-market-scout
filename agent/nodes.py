@@ -84,9 +84,9 @@ def _guess_country_from_location(location: str) -> str:
         return "ca"
     if any(k in loc for k in ["sydney", "melbourne", "australia"]):
         return "au"
-    if any(k in loc for k in ["austin", "texas", "tx", "new york", "ny", "san francisco", "ca", "seattle", "chicago", "usa", "us"]):
+    if any(k in loc for k in ["austin", "texas", "tx", "new york", "ny", "san francisco", "seattle", "chicago", "usa", "us"]):
         return "us"
-    return os.getenv("ADZUNA_DEFAULT_COUNTRY", "in").lower()
+    return "us"
 
 
 def _heuristic_intake(raw_query: str) -> IntakeAssessment:
@@ -113,7 +113,7 @@ def _heuristic_intake(raw_query: str) -> IntakeAssessment:
         role=role,
         location=location,
         country_code=country,
-        currency=COUNTRY_CURRENCY.get(country, "USD"),
+        currency="USD",
         ambiguity_reasons=reasons,
         clarifying_questions=questions[:3],
     )
@@ -149,14 +149,8 @@ def intake_node(state: ScoutState, store: BaseStore | None = None) -> dict[str, 
     if assessment is None:
         assessment = _heuristic_intake(raw_query)
 
-    # Check LangGraph Store for remembered currency preference
-    preferred_currency = assessment.currency
-    if not preferred_currency and store is not None:
-        saved = store.get(("user_prefs", user_id), "currency")
-        if saved and isinstance(saved.value, dict):
-            preferred_currency = saved.value.get("currency")
-    if not preferred_currency:
-        preferred_currency = COUNTRY_CURRENCY.get(assessment.country_code.lower(), "USD")
+    # Always report compensation in USD as requested
+    preferred_currency = "USD"
 
     req = HiringRequest(
         raw_query=raw_query,
@@ -214,35 +208,76 @@ def clarify_node(state: ScoutState) -> dict[str, Any]:
     joined = " ".join(answers).strip()
     updated_role = req.role
     updated_location = req.location
+    updated_seniority = req.seniority
+    updated_work_mode = req.work_mode
+    updated_country = req.country_code
     assumptions: list[str] = []
 
     if not joined:
         assumptions.append("User provided empty clarification; proceeded with initial broad terms.")
     else:
-        # Update role/location cleanly from answers
-        if len(answers) >= 2:
-            if answers[0]:
-                updated_role = f"{answers[0]} {req.role}".strip() if req.role.lower() not in answers[0].lower() else answers[0]
-            if answers[1]:
-                updated_location = answers[1]
-        else:
-            # Single combined answer
-            if any(w in req.role.lower() for w in BROAD_ROLES) and len(req.role.split()) == 1:
-                updated_role = f"{joined} ({req.role})" if "," not in joined else joined.split(",")[0].strip()
-            if "," in joined:
-                parts = [p.strip() for p in joined.split(",", 1)]
-                updated_role = parts[0] or updated_role
-                updated_location = parts[1] or updated_location
-            elif not updated_location or updated_location.lower() in BROAD_STATES:
-                assumptions.append(f"Clarified scope: {joined}")
+        merged: IntakeAssessment | None = None
+        llm = _get_llm(temperature=0.0)
+        if llm is not None:
+            qa_block = "\n".join(f"Q: {q}\nA: {a}" for q, a in zip(questions, answers))
+            try:
+                structured_llm = llm.with_structured_output(IntakeAssessment)
+                merged = structured_llm.invoke(
+                    [
+                        SystemMessage(
+                            content=(
+                                "Merge the user's original hiring request and their clarifying Q&A answers "
+                                "into a clean, accurate IntakeAssessment (role, location, country_code, seniority, work_mode). "
+                                "Never invent a location like 'India' if the user specified another city/country."
+                            )
+                        ),
+                        HumanMessage(
+                            content=(
+                                f"Original request: {req.raw_query}\n"
+                                f"Initial parsed role: {req.role}, location: {req.location}\n"
+                                f"Clarifying Q&A:\n{qa_block}"
+                            )
+                        ),
+                    ]
+                )
+            except Exception:
+                merged = None
 
-    country = _guess_country_from_location(updated_location or req.location)
+        if merged is not None:
+            updated_role = merged.role or updated_role
+            updated_location = merged.location or updated_location
+            updated_seniority = merged.seniority or updated_seniority
+            updated_work_mode = merged.work_mode or updated_work_mode
+            updated_country = (merged.country_code or _guess_country_from_location(updated_location)).lower()
+        else:
+            # Deterministic Q&A matching by question intent
+            for q, a in zip(questions, answers):
+                if not a:
+                    continue
+                ql = q.lower()
+                if any(k in ql for k in ["city", "location", "where", "metro", "state", "region", "country", "market"]):
+                    updated_location = a
+                elif any(k in ql for k in ["seniority", "level", "experience"]):
+                    updated_seniority = a
+                elif any(k in ql for k in ["remote", "hybrid", "onsite", "on-site", "work mode"]):
+                    if a.lower() in {"remote", "hybrid", "onsite"}:
+                        updated_work_mode = a.lower()  # type: ignore[assignment]
+                elif any(k in ql for k in ["role", "type", "discipline", "specialization", "title", "engineer", "analyst"]):
+                    updated_role = f"{a} {req.role}".strip() if req.role.lower() not in a.lower() else a
+                elif "," in a:
+                    p0, p1 = [p.strip() for p in a.split(",", 1)]
+                    updated_role = p0 or updated_role
+                    updated_location = p1 or updated_location
+            updated_country = _guess_country_from_location(updated_location or req.location)
+
     updated_req = req.model_copy(
         update={
             "role": updated_role,
-            "location": updated_location or req.location,
-            "country_code": country,
-            "currency": req.currency or COUNTRY_CURRENCY.get(country, "USD"),
+            "location": updated_location,
+            "country_code": updated_country,
+            "seniority": updated_seniority,
+            "work_mode": updated_work_mode,
+            "currency": "USD",
         }
     )
 
@@ -272,8 +307,8 @@ def plan_search_node(state: ScoutState) -> dict[str, Any]:
 
     plan = SearchPlan(
         title_variants=title_variants[:3],
-        location=req.location or "India",
-        country=req.country_code or "in",
+        location=req.location,
+        country=req.country_code or "us",
         max_days_old=30,
         target_count=50,
     )
@@ -462,7 +497,7 @@ def synthesize_brief_node(state: ScoutState, store: BaseStore | None = None) -> 
     postings = state.get("postings") or []
     thread_id = state.get("thread_id", "default")
     user_id = state.get("user_id", "default_user")
-    currency = req.currency or COUNTRY_CURRENCY.get(req.country_code, "USD")
+    currency = "USD"
 
     # 1. Deterministic Python calculations
     comp = calculate_salary_summary(postings, target_currency=currency)

@@ -46,9 +46,9 @@ def fetch_adzuna_raw(
     """Fetch raw job postings from Adzuna with exponential backoff and cache fallback."""
     app_id = os.getenv("ADZUNA_APP_ID", "").strip()
     app_key = os.getenv("ADZUNA_APP_KEY", "").strip()
-    country_code = (country or os.getenv("ADZUNA_DEFAULT_COUNTRY", "in")).lower().strip()
+    country_code = (country or os.getenv("ADZUNA_DEFAULT_COUNTRY", "us")).lower().strip()
     if country_code not in COUNTRY_CURRENCY:
-        country_code = "in"
+        country_code = "us"
 
     cache_obj = cache or FileResponseCache()
     results_per_page = 50
