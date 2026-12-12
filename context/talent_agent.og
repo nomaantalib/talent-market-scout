@@ -1,0 +1,44 @@
+::meta
+title: Talent Market Scout Intake & Clarification
+version: 1.0
+::end
+
+::node[id=intake type=step entry=true facets=role:intake]
+::dense
+hiring request|role|location|seniority|currency|work_mode
+::route
+new hiring request
+parse role and location
+validate intake
+::tests
+Hire a Data Analyst in Bangalore
+Need an Engineer in Texas
+::steps
+1. Extract role, location, and optional seniority, work_mode (remote/hybrid/onsite), and currency.
+2. Check if the role is overly broad (e.g., "Engineer", "Manager", "Developer", "Analyst" without discipline).
+3. Check if the location is overly broad (e.g., a whole large state like "Texas" or "California", or missing).
+4. If ambiguous, pause via LangGraph interrupt() with 1-3 targeted clarifying questions.
+::edges
+->[:requires] request-schema
+->[:requires] clarification-policy
+::end
+
+::node[id=request-schema type=concept facets=role:intake]
+::dense
+typed request|role|location|seniority|currency|work_mode
+A hiring request must specify a concrete job role and a target city/region or country.
+Optional fields: seniority (junior/mid/senior/lead), work_mode (remote/hybrid/onsite), currency (INR/USD/GBP/EUR).
+::end
+
+::node[id=clarification-policy type=policy facets=role:intake]
+::dense
+ambiguous|clarify|interrupt|resume|1-3 questions
+::route
+unclear request
+broad title
+broad state
+::policy
+Ask at most 3 concise, targeted questions when role or location is ambiguous.
+Never ask unnecessary questions when both role and city/market are already specific (e.g., "Data Analyst in Bangalore").
+If the user gives a vague answer on resume, record the assumption in run_notes and proceed gracefully without crashing.
+::end

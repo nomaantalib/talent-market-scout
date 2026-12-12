@@ -1,0 +1,38 @@
+::meta
+title: Structured Market Brief Schema & Confidence Rules
+version: 1.0
+::end
+
+::node[id=report-schema type=step entry=true facets=role:reporter]
+::dense
+market brief|pydantic|json|markdown|summary|insights|recommendations|outlook|run_notes
+::route
+generate market brief
+structured output
+final report
+::steps
+1. Produce output strictly via Pydantic MarketBrief model (never free-text parsing).
+2. Include Summary (2-3 sentences), Insights (with confidence tag + postings_count + evidence_ids), Recommendations (suggested_title, salary_band, top_skills), Hiring Outlook (Favourable/Competitive/Hard to fill + one_line_reason), and Run Notes.
+3. Export both JSON and readable Markdown.
+::edges
+->[:requires] confidence-thresholds
+->[:requires] provenance-rules
+::end
+
+::node[id=confidence-thresholds type=policy facets=role:reporter]
+::dense
+confidence|High|Medium|Low|postings_count|thresholds
+::policy
+Confidence tag thresholds (calibrated to posting count and completeness):
+- High: >= 20 relevant postings with consistent evidence (or >= 10 postings with salary disclosed for compensation insights).
+- Medium: 6 to 19 relevant postings, or partial/mixed data completeness.
+- Low: <= 5 relevant postings, or zero salary disclosure / thin evidence (directional only).
+::end
+
+::node[id=provenance-rules type=policy facets=role:reporter]
+::dense
+provenance|evidence_ids|source_url|traceable|audit
+::policy
+Every important number in the brief must trace back to verified job postings (source, source_job_id, source_url, fetched_at).
+Never invent statistics, employer names, or evidence IDs.
+::end

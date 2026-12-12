@@ -1,0 +1,48 @@
+::meta
+title: Compensation & Salary Analysis Policy
+version: 1.0
+::end
+
+::node[id=salary-analysis type=step entry=true facets=role:analyst]
+::dense
+salary|compensation|median|quartiles|ctc|pay|disclosure rate
+::route
+salary benchmarking
+compensation research
+expected CTC
+pay analysis
+remuneration
+what should we pay
+::tests
+What is the median salary?
+What compensation range should we recommend?
+How many jobs disclose salary?
+::steps
+1. Normalize all salaries to annual figures in a single target currency before computing statistics.
+2. Compute minimum, Q1 (25th percentile), median (50th), Q3 (75th), maximum, and disclosure_rate deterministically in Python.
+3. Never use LLM arithmetic for salary statistics.
+::edges
+->[:requires] salary-policy
+::end
+
+::node[id=salary-policy type=policy facets=role:analyst]
+::dense
+no fabrication|null salary|pay period|hourly to annual|currency conversion
+::policy
+Never invent, guess, or impute missing salary values; missing salary must remain null, never 0.
+Never mix hourly, monthly, and annual salaries without normalizing pay period (hourly * 2080, monthly * 12).
+Never mix currencies; convert only with documented exchange rates or filter to target currency.
+If zero postings disclose salary, report salary insights as unavailable rather than fabricating a median.
+::end
+
+::node[id=currency-in type=concept facets=role:analyst,country:IN,currency:INR]
+::dense
+INR|LPA|lakhs|india compensation|annual
+For India (country=IN), normalize compensation to annual INR. Note that Adzuna IN postings often omit salary or list annual INR.
+::end
+
+::node[id=currency-us type=concept facets=role:analyst,country:US,currency:USD]
+::dense
+USD|annual|hourly|us compensation
+For United States (country=US), normalize hourly wages (rate * 2080) to annual USD when pay period is hourly.
+::end

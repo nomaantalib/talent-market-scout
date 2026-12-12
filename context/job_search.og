@@ -1,0 +1,42 @@
+::meta
+title: Job Search Planning & Adzuna Tooling
+version: 1.0
+::end
+
+::node[id=job-search type=step entry=true facets=role:planner]
+::dense
+search plan|title variants|location|date range|adzuna|broaden
+::route
+plan job search
+search strategy
+fetch job postings
+too few postings
+::tests
+How should we search Adzuna for this role?
+What title variants should we query?
+::steps
+1. Generate 1-3 realistic title variants for the target role (e.g., "Data Analyst", "BI Analyst").
+2. Map location to Adzuna country code (in, us, gb, ca, au, etc.) and normalized city/state string.
+3. Call the Adzuna search tool with target_count (default 50, up to 200+ across pages).
+4. If relevant postings < minimum threshold (e.g. 5), broaden search (drop seniority, widen location, or try broader title) at most 2 times.
+::edges
+->[:requires] adzuna-contract
+->[:requires] search-broadening
+::end
+
+::node[id=adzuna-contract type=concept facets=role:fetcher]
+::dense
+adzuna api|what|where|country|results_per_page|max_days_old
+Adzuna Search API accepts country code (in, us, gb), query (what), location (where), page, and results_per_page (max 50 per page).
+Never store or log app_id or app_key in .og context or output artifacts.
+::end
+
+::node[id=search-broadening type=policy facets=role:planner]
+::dense
+broaden|retry|max 2 retries|insufficient postings|niche role
+::policy
+Broaden search at most 2 times when relevant postings are below 5.
+Retry 1: Remove seniority modifiers or use primary title variant + broader metro/state.
+Retry 2: Use core discipline keyword or country-wide search with max_days_old=60.
+If still low after 2 retries, proceed with available postings and note the thin sample in run_notes.
+::end

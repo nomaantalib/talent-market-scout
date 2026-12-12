@@ -1,0 +1,54 @@
+::meta
+title: Skill Taxonomy & Market Outlook Rules
+version: 1.0
+::end
+
+::node[id=skill-analysis type=step entry=true facets=role:analyst]
+::dense
+skills|taxonomy|merge variants|count once per posting|batching
+::route
+skill extraction
+top skills
+most requested skills
+job description skills
+::tests
+Which skills should the job description lead with?
+::steps
+1. Extract canonical skills from job titles and descriptions.
+2. Merge spelling variants (e.g., "Postgres" and "PostgreSQL" -> "PostgreSQL"; "PowerBI" and "Power BI" -> "Power BI").
+3. Count each canonical skill at most once per posting.
+4. For >200 postings, process in batches and merge counts deterministically.
+::edges
+->[:requires] skill-taxonomy
+->[:requires] prompt-injection-guard
+::end
+
+::node[id=skill-taxonomy type=concept facets=role:analyst]
+::dense
+canonical skills|aliases|postgres|sql|python|aws|react|tableau|power bi
+Canonical skill aliases:
+- postgres, postgresql -> PostgreSQL
+- py, python3, python -> Python
+- js, javascript, ecmascript -> JavaScript
+- ts, typescript -> TypeScript
+- powerbi, power bi -> Power BI
+- gcp, google cloud, google cloud platform -> GCP
+- aws, amazon web services -> AWS
+- k8s, kubernetes -> Kubernetes
+- ms excel, excel, microsoft excel -> Excel
+::end
+
+::node[id=market-outlook type=step facets=role:analyst]
+::dense
+hiring outlook|Favourable|Competitive|Hard to fill|demand
+::route
+how competitive is this role
+hiring difficulty
+market outlook
+::policy
+Assign exactly one hiring outlook:
+- Favourable: strong posting volume or low employer concentration, standard pay is competitive.
+- Competitive: many employers competing for similar profiles; pay and ad quality matter.
+- Hard to fill: scarce talent/low relevant supply (<10 postings) or highly specialized skill mix; expect long time-to-hire.
+Always accompany the outlook with a concise one-line evidence-backed reason.
+::end
